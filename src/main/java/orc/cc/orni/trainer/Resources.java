@@ -43,6 +43,7 @@ public class Resources implements Serializable {
                     birds.add(bird);
                 }
             } catch (Exception e) {
+                log.severe(e.toString());
                 log.severe("Error reading: " + subFolder.getName());
             }
         }
