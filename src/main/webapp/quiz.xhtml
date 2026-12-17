@@ -45,14 +45,14 @@
                 <h:graphicImage library="birds" name="#{quizUiState.imageName}"
                                 rendered="#{quizUiState.imageHint}"
                                 alt="#{quizUiState.imageName}"
-                                style="width: 500px; height: auto"/>
+                                style="width: auto; height: 250px"/>
                 <h:outputText value="#{quizUiState.bird.species}"
                               rendered="#{quizUiState.speciesHint}"/>
 
 
                 <c:if test="#{quizUiState.soundHint}">
                     <audio controls="controls" autoplay="autoplay">
-                        <source src="#{resource[quizUiState.soundName]}"/>
+                        <source src="#{resource[quizUiState.soundName]}" type="#{quizUiService.getMediaType(quizUiState.soundName)}"/>
                     </audio>
                 </c:if>
             </div>
